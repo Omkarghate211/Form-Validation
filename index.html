@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Validation System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>Registration Form</h2>
+
+    <form id="registerForm">
+
+      <div class="input-box">
+        <label>Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <span class="error" id="nameError"></span>
+      </div>
+
+      <div class="input-box">
+        <label>Email</label>
+        <input type="text" id="email" placeholder="Enter your email">
+        <span class="error" id="emailError"></span>
+      </div>
+
+      <div class="input-box">
+  	<label>Password</label>
+  	<div class="password-box">
+   	<input type="password" id="password" placeholder="Enter password">
+    	<span class="toggle-btn" onclick="togglePassword('password','eye1')" id="eye1">👁️</span>
+      </div>
+  	<div id="strengthBar"></div>
+	  <span class="error" id="passwordError"></span>
+	</div>
+
+     <div class="input-box">
+  	<label>Confirm Password</label>
+  	<div class="password-box">
+    	<input type="password" id="confirmPassword" placeholder="Confirm password">
+    	<span class="toggle-btn" onclick="togglePassword('confirmPassword','eye2')" id="eye2">👁️</span>
+     </div>
+ 	 <span class="error" id="confirmError"></span>
+     </div>
+
+      <div class="input-box">
+        <label>Phone Number</label>
+        <div class="phone-box">
+          <select id="countryCode">
+            <option value="+91">🇮🇳 +91 (India)</option>
+            <option value="+1">🇺🇸 +1 (USA)</option>
+            <option value="+44">🇬🇧 +44 (UK)</option>
+            <option value="+971">🇦🇪 +971 (UAE)</option>
+            <option value="+61">🇦🇺 +61 (Australia)</option>
+          </select>
+          <input type="text" id="phone" placeholder="10 digit number">
+        </div>
+        <span class="error" id="phoneError"></span>
+      </div>
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+
+    <h3 id="successMessage"></h3>
+	<!-- Success Popup Modal -->
+<div id="successModal" class="modal">
+  <div class="modal-content">
+    <h2>Registration Successful 🎉</h2>
+    <p>Your form has been submitted successfully!</p>
+    <button onclick="closeModal()" class="close-btn">OK</button>
+  </div>
+</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
